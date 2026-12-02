@@ -30,8 +30,15 @@ export default function App(){
   <div className="nl">{links.map(([l,id])=><button key={id} className="lk" onClick={()=>go(id)}>{l}</button>)}</div>
   <button className="mb ic" aria-label="Open menu" onClick={()=>setMenu(true)}><Menu size={20}/></button>
   <a className="logo" href="#top" onClick={e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})}}>ATELIER NOIR</a>
-  <div className="nr"><button className="ic" aria-label="Search" onClick={()=>setSearch(true)}><Search size={19}/></button><button className="ic bg" aria-label={`Shopping bag, ${count} items`} onClick={()=>setDrawer(true)}><ShoppingBag size={19}/>{count>0&&<i>{count}</i>}</button></div>
- </nav></header>
+ <div className="nr">
+  <button
+    className="ic"
+    aria-label="Search"
+    onClick={()=>setSearch(true)}
+  >
+    <Search size={19}/>
+  </button>
+</div></nav></header>
  {menu&&<div className="mm" role="dialog" aria-modal="true" aria-label="Menu"><button className="x" aria-label="Close menu" onClick={()=>setMenu(false)}><X size={22}/></button>{links.map(([l,id])=><button key={id} onClick={()=>nav(id)}>{l[0]+l.slice(1).toLowerCase()}</button>)}</div>}
  <main id="top">
  <section className="hero"><img  src={`${import.meta.env.BASE_URL}images/blazer1.jpg`}
